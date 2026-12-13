@@ -1,26 +1,26 @@
-# Rettleiing for arbeid på Kystleik
+# Kystleik development guidance
 
-## Prosjekt og språk
+## Project and language
 
-- Next.js App Router i `app/` og `lib/` er den aktive nettstaden. `web/` er gammal Gatsby-kode og `studio/` er eldre Sanity Studio; ikkje fjern eller migrer desse utan ei eiga oppgåve.
-- Hardkoda norsk tekst skal vere på nynorsk. Sanity-feltet for norsk heiter framleis `nb` av omsyn til eksisterande innhald; ikkje endre datamodellen eller eksisterande nettadresser utan ein migreringsplan.
-- Redaksjonelle endringar, priser, opningstider, bilde og Sanity-tekstar skal avklarast i eigne oppgåver. Ikkje finn på praktiske opplysningar.
+- The active website is the Next.js App Router application in `app/` and `lib/`. `web/` contains the legacy Gatsby site, and `studio/` contains the older Sanity Studio setup; do not remove or migrate either without a separate task.
+- Write code, comments, and developer documentation in English. Hardcoded Norwegian user-facing text must be in Nynorsk. The Sanity field for Norwegian remains `nb` to preserve existing content; do not change the data model or existing URLs without a migration plan.
+- Handle editorial changes, prices, opening hours, images, and Sanity copy in separate tasks. Do not invent practical details.
 
-## Innhald, cache og drift
+## Content, caching, and operations
 
-- Publisert innhald kjem frå Sanity-prosjekt `qc3nk3mq`, dataset `production`, via `lib/content.js`. Utkast må ikkje visast på den offentlege sida.
-- Hald Sanity-henting tagga med `sanity-content`. Webhooken i `app/api/revalidate/route.js` validerer Sanity-signatur før han revaliderer. Fem minutt er reserve dersom webhooken ikkje er konfigurert eller levering feilar. Aldri legg API-token eller webhook-nøklar i Git eller loggar.
-- `NEXT_PUBLIC_SITE_URL` styrer kanonisk base for robots og sitemap. Bevar eksisterande norske og engelske URL-ar. Ved nytt domene: oppdater miljøvariabel og webhook-mål og verifiser sitemap, metadata og omdirigeringar.
-- Publisert Vercel-prosjekt er ikkje automatisk kopla til GitHub. Verifiser faktisk mål, bygg og produksjonsstatus før utrulling.
+- Published content comes from Sanity project `qc3nk3mq`, dataset `production`, through `lib/content.js`. Drafts must not appear on the public site.
+- Keep Sanity fetches tagged with `sanity-content`. The webhook in `app/api/revalidate/route.js` validates the Sanity signature before revalidating. Five-minute revalidation is a fallback if the webhook is not configured or delivery fails. Never put API tokens or webhook secrets in Git or logs.
+- `NEXT_PUBLIC_SITE_URL` controls the canonical base for robots and sitemap. Preserve existing Norwegian and English URLs. When changing domains, update the environment variable and webhook target, then verify the sitemap, metadata, and redirects.
+- The deployed Vercel project is not automatically connected to GitHub. Verify the actual target, build, and production status before deployment.
 
-## Kvalitet
+## Quality
 
-- Bruk serverkomponentar som standard og unngå unødvendig klientkode. Sørg for rette `lang`-verdiar, semantiske overskrifter, tastaturnavigasjon, synleg fokus, god kontrast og responsiv utforming.
-- Bruk Sanity-bilde med passande storleik og meiningsfulle alt-tekstar når biletet formidlar informasjon; dekorative bilde kan ha tom alt-tekst. Bevar motiv og utsnitt frå redaksjonen.
-- Køyr `npm run lint` og `npm run build`. Test aktuelle norske og engelske ruter og mobilvising; test signert og usignert webhook ved endringar i revalideringa.
+- Use server components by default and avoid unnecessary client code. Ensure correct `lang` values, semantic headings, keyboard navigation, visible focus, good contrast, and responsive layouts.
+- Use appropriately sized Sanity images and meaningful alt text when an image conveys information; decorative images may use empty alt text. Preserve the editorial choice of subject and crop.
+- Run `npm run lint` and `npm run build`. Test relevant Norwegian and English routes and mobile layouts; test both signed and unsigned webhook requests when changing revalidation.
 
-## Designsystem
+## Design system
 
-- Følg `docs/designsystem.md`: bruk CSS Modules og tre tokennivå (referanse, semantikk og komponent). Ikkje legg til nye globale stilark.
-- Bruk eksisterande komponentar der dei passar, og utvid systemet med tilgjengelege, gjenbrukbare byggesteinar når det er eit konkret behov.
-- AI SDK UI er eit sett med hooks for AI-funksjonar, ikkje eit generelt designbibliotek. Legg ikkje til AI-avhengnader eller chat utan ei eiga oppgåve.
+- Follow `docs/designsystem.md`: use CSS Modules and three token levels (reference, semantic, and component). Do not add new global stylesheets.
+- Reuse existing components where appropriate and extend the system with accessible, reusable building blocks when there is a concrete need.
+- AI SDK UI provides hooks for AI features, not a general design library. Do not add AI dependencies or chat without a separate task.

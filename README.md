@@ -1,40 +1,40 @@
 # Kystleik
 
-Nettsida til Kystleik, bygd med Next.js App Router og Sanity. Det eksisterande Sanity-prosjektet er `qc3nk3mq`, med datasettet `production`. Norsk innhald nyttar Sanity-feltet `nb`, men dei hardkoda tekstane er på nynorsk. Engelske sider nyttar `en`.
+Kystleik's website is built with the Next.js App Router and Sanity. The existing Sanity project is `qc3nk3mq`, using the `production` dataset. Norwegian content uses Sanity's `nb` field, while hardcoded Norwegian copy is in Nynorsk. English pages use `en`.
 
-## Kom i gang
+## Getting started
 
-Krev Node.js 20.9 eller nyare. Installer og start frå rota:
+Node.js 20.9 or later is required. Install dependencies and start the development server from the repository root:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Opne `http://localhost:3000`. `npm run build` lagar produksjonsbygget, `npm start` startar det, og `npm run lint` kontrollerer den nye Next.js-koden. `web/` er den tidlegare Gatsby-sida, og `studio/` er det eldre Sanity Studio-oppsettet. Desse er tekne vare på for referanse og er ikkje del av Next.js-bygget.
+Open `http://localhost:3000`. Run `npm run build` to create a production build, `npm start` to serve it, and `npm run lint` to check the active Next.js code. `web/` contains the former Gatsby site, and `studio/` contains the older Sanity Studio setup. Both are retained for reference and are not part of the Next.js build.
 
-## Innhald og adresser
+## Content and URLs
 
-Sider og aktivitetar blir henta frå publisert innhald i Sanity. Forsida er `/`, og den engelske er `/en`. Eksisterande adresser under `/no/kurs-og-aktiviteter/` og `/en/courses-and-tours/` er tekne vare på. Hovudbiletet på forsida blir styrt av innstillingane i Sanity. Innhaldsendringar og stadfesting av praktiske opplysningar blir følgde opp i [innhaldsoppgåva](https://github.com/torleifhalseth/kystleik/issues/78).
+Pages and activities come from published Sanity content. The Norwegian home page is `/`, and the English home page is `/en`. Existing URLs under `/no/kurs-og-aktiviteter/` and `/en/courses-and-tours/` are preserved. The home page hero image is controlled by Sanity site settings. Content changes and verification of practical details are tracked in the [content issue](https://github.com/torleifhalseth/kystleik/issues/78).
 
-`NEXT_PUBLIC_SITE_URL` kan setjast til den kanoniske adressa (utan avsluttande skråstrek); standarden er `https://kystleik.vercel.app`. Verdien blir brukt av metadata, robots.txt og sitemap.xml. Oppdater verdien når hovuddomenet blir flytta.
+Set `NEXT_PUBLIC_SITE_URL` to the canonical address without a trailing slash; it defaults to `https://kystleik.vercel.app`. It is used for metadata, robots.txt, and sitemap.xml. Update it when the primary domain changes.
 
-## Cache og oppdatering frå Sanity
+## Caching and Sanity updates
 
-Publisert Sanity-innhald blir mellomlagra med Next.js Data Cache på Vercel, merka `sanity-content`, og blir kvalifisert for fornying etter fem minutt ved førespurnader. Den første førespurnaden etter dette kan få den førre versjonen medan innhaldet blir oppdatert. Dette gjeld òg sitemap. Henting skjer frå Sanity sitt API, ikkje CDN-et, for å unngå gamalt innhald ved revalidering.
+Published Sanity content uses the Next.js Data Cache on Vercel and is tagged `sanity-content`. It becomes eligible for revalidation after five minutes when requested. The first request after that period may receive the previous version while content is refreshed. The sitemap follows the same policy. Data is fetched from the Sanity API rather than its CDN to avoid stale content during revalidation.
 
-For rask oppdatering etter publisering kan ein administrator setje opp ein signert Sanity-webhook:
+For prompt updates after publishing, an administrator can configure a signed Sanity webhook:
 
-1. Lag ein tilfeldig hemmeleg nøkkel og legg han inn som `SANITY_REVALIDATE_SECRET` for Vercel-prosjektet. Hald nøkkelen utanfor Git og samtalar.
-2. Opprett ein GROQ-webhook i Sanity-prosjektet, dataset `production`, til `https://kystleik.vercel.app/api/revalidate` (bruk rett produksjonsdomene når det er sett opp). Vel oppretting, oppdatering og sletting, avgrensa til publiserte dokument av typane `page`, `tour`, `siteSettings` og `companyInfo`, og slå på signering med den same nøkkelen.
-3. Deploy etter at miljøvariabelen er lagra. Test levering i Sanity og kontroller at endringar blir synlege på nettsida. Endepunktet kontrollerer `sanity-webhook-signature` med `@sanity/webhook` og avviser ugyldige førespurnader. Uten webhook fungerer femminutts oppfrisking som reserve.
+1. Generate a random secret and add it to the Vercel project as `SANITY_REVALIDATE_SECRET`. Keep the secret out of Git and conversations.
+2. Create a GROQ webhook in the Sanity project for the `production` dataset and point it to `https://kystleik.vercel.app/api/revalidate` (use the correct production domain once configured). Select create, update, and delete events, restricted to published `page`, `tour`, `siteSettings`, and `companyInfo` documents, and enable signing with the same secret.
+3. Deploy after saving the environment variable. Test delivery in Sanity and verify that changes appear on the site. The endpoint validates `sanity-webhook-signature` using `@sanity/webhook` and rejects invalid requests. The five-minute refresh remains a fallback without a webhook.
 
-Webhook-oppsett krev løyve til å administrere webhooks i Sanity. Ikkje bruk API-tokenet som webhook-nøkkel.
+Webhook setup requires permission to manage Sanity webhooks. Do not use the API token as the webhook secret.
 
-## Utrulling
+## Deployment
 
-Vercel-prosjektet heiter `kystleik`. Per no er det oppretta frå kjeldefiler og ikkje kopla til GitHub; endringar på GitHub blir derfor ikkje automatisk rulla ut. Den nye koden ligg på greina `nextjs-app-router`, og er ikkje fletta inn i `master`.
+The Vercel project is named `kystleik`. It was deployed from source files and is not currently connected to GitHub, so GitHub changes do not deploy automatically. The new code is on the `nextjs-app-router` branch and has not been merged into `master`.
 
-## Designsystem
+## Design system
 
-Designsystemet nyttar CSS Modules og tre nivå med token (referanse, semantikk og komponent). Sjå [rettleiinga for designsystemet](docs/designsystem.md) for arkitektur og bruk.
+The design system uses CSS Modules and three token levels: reference, semantic, and component. See the [design system guide](docs/designsystem.md) for architecture and usage.

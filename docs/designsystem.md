@@ -1,28 +1,28 @@
-# Designsystemet til Kystleik
+# Kystleik design system
 
-Dette er eit lite, kodebasert designsystem som tek utgangspunkt i den eksisterande nettsida. Bruk det som ein felles byggestein, og utvid først når nye behov er reelle. Det følgjer tanken i atomic design: enkle byggesteinar blir sette saman til større mønster, sidemalar og sider. Atomar, molekyl, organismar, malar og sider er ein modell for samansetjing; talet på tokennivå er uavhengig av desse.
+This is a small, code-based design system built around the existing website. Use it as a shared foundation and extend it when concrete needs arise. It follows the idea of atomic design: simple building blocks are combined into larger patterns, templates, and pages. Atoms, molecules, organisms, templates, and pages describe composition; the number of token levels is independent of those categories.
 
-## Tre nivå med designtoken
+## Three design token levels
 
-Tokena ligg i `styles/tokens.module.css`, på `theme`-klassen som ligg på `body`. Verdiar blir arva til komponentane og er tilgjengelege for både server- og klientkomponentar.
+Tokens live in `styles/tokens.module.css`, on the `theme` class applied to `body`. Their values are inherited by components and are available to both server and client components.
 
-1. **Referanse / primitive (`--kl-ref-*`)**: rå fargar, skrifter og avstandar. Til dømes `--kl-ref-color-ocean-800`.
-2. **Semantikk (`--kl-sys-*`)**: kva verdien tyder i grensesnittet, til dømes `--kl-sys-color-text` og `--kl-sys-color-surface`.
-3. **Komponent (`--kl-button-*`, `--kl-card-*`, `--kl-hero-*`, osv.)**: val for ein bestemt komponent, til dømes `--kl-button-background`. Desse viser i hovudsak til semantiske token og kan overstyrast lokalt ved behov.
+1. **Reference / primitive (`--kl-ref-*`)**: raw colors, fonts, and spacing, such as `--kl-ref-color-ocean-800`.
+2. **Semantic (`--kl-sys-*`)**: the purpose of a value in the interface, such as `--kl-sys-color-text` and `--kl-sys-color-surface`.
+3. **Component (`--kl-button-*`, `--kl-card-*`, `--kl-hero-*`, etc.)**: decisions for a particular component, such as `--kl-button-background`. These generally refer to semantic tokens and can be overridden locally when needed.
 
-Legg nye verdiar i referansenivået, gje dei ei rolle i det semantiske nivået, og lag komponenttoken der ein komponent treng eigne val. Unngå å bruke rå fargar direkte i nye komponentar. Token er CSS custom properties, ikkje klassenamn, og kan seinare koplast til fleire tema. Det finst førebels berre eitt tema; ikkje lov støtte for mørk modus før fargar og kontrast er testa.
+Add new values at the reference level, assign them a semantic role, and add component tokens where a component needs its own choices. Avoid using raw colors directly in new components. Tokens are CSS custom properties rather than class names and can support additional themes later. Only one theme exists today; do not claim dark-mode support until its colors and contrast have been tested.
 
-Logofargane er henta frå den eksisterande SVG-logoen: marineblå `#0A1F44` og lys blå `#CCE5FF`. Dei finst som merkevaretoken og gir retning for fargar på flater, tekst og handlingar. Behald desse som utgangspunkt, særleg fordi dei allereie blir brukte på merch. Undersøk kontrast og samanheng med eksisterande materiell før større endringar.
+The brand colors come from the existing SVG logo: navy `#0A1F44` and light blue `#CCE5FF`. They are available as brand tokens and guide the colors of surfaces, text, and actions. Preserve them as a starting point, especially because they are already used on merchandise. Check contrast and consistency with existing materials before making substantial changes.
 
-## Komponentar og mønster
+## Components and patterns
 
-- `components/ui/button.js` og `button.module.css`: gjenbrukbar lenkje som ser ut som ein knapp. `variant="dark"` vel mørk variant. Bruk ein vanleg `<button>` for handlingar som ikkje navigerer, og lag ein tilgjengeleg komponent for det når behovet finst.
-- `Cards`, `RichText`, `Shell` og `Home` i `lib/view.js` er dei eksisterande mønstera. Visuelle reglar for desse og sidene ligg i `styles/site.module.css`. Etter kvart som mønster veks, flytt dei til eigne komponentmapper med eigne CSS Modules.
-- CSS Modules er standarden for nye komponentar og sidemalar. Unngå globale selektorar og namn som er avhengige av andre komponentar. Bilete frå Sanity blir tilpassa via bilde-URL og `next/image`.
-- Ta vare på semantisk HTML, tastaturfokus, gode kontrastar, redusert rørsle og mobilvising. Bruk verktøy og manuell kontroll når nye komponentar kjem til; token i seg sjølve garanterer ikkje tilgjenge.
+- `components/ui/button.js` and `button.module.css` provide a reusable link styled as a button. `variant="dark"` selects the dark variant. Use a native `<button>` for actions that do not navigate, and create an accessible component for that when needed.
+- `Cards`, `RichText`, `Shell`, and `Home` in `lib/view.js` are the existing patterns. Visual rules for these and the pages live in `styles/site.module.css`. As patterns grow, move them to their own component directories with dedicated CSS Modules.
+- CSS Modules are the default for new components and page templates. Avoid global selectors and names that depend on other components. Sanity images are adapted through the image URL and `next/image`.
+- Preserve semantic HTML, keyboard focus, sufficient contrast, reduced motion, and mobile layouts. Use tooling and manual checks for new components; tokens alone do not guarantee accessibility.
 
-## Eksterne komponentar og AI
+## External components and AI
 
-Ved behov kan vedlikehaldne shadcn-komponentar takast inn og tilpassast dei semantiske tokena. Dei har eigne føresetnader og skal ikkje leggjast inn utan eit konkret behov. [AI SDK UI](https://ai-sdk.dev/docs/ai-sdk-ui/overview) tilbyr hooks for AI-chat, fullføring og strukturert data, ikkje generelle knappar eller kort. Det er ikkje installert noko AI-grensesnitt i nettsida. Ved ein seinare AI-funksjon må gjeldande SDK-versjon, teneste, personvern og UI-komponentar vurderast då.
+Maintained shadcn components can be added when needed and adapted to the semantic tokens. They have their own requirements and should be introduced for a concrete use case. [AI SDK UI](https://ai-sdk.dev/docs/ai-sdk-ui/overview) provides hooks for AI chat, completion, and structured data, not general buttons or cards. No AI interface is installed on the site. For a future AI feature, assess the current SDK version, service, privacy implications, and UI components at that time.
 
-Køyr `npm run lint` og `npm run build`, og kontroller norske og engelske sider på mobil og desktop etter endringar i designsystemet.
+Run `npm run lint` and `npm run build`, and check Norwegian and English pages on mobile and desktop after changes to the design system.
