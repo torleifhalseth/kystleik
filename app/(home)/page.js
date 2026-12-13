@@ -1,2 +1,2 @@
-import { Home } from '../lib/view';
+import { Home } from '../../lib/view';
 export default function Page(){return <Home/>}
