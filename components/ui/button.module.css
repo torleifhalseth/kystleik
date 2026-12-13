@@ -1,0 +1,15 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--kl-button-padding-block) var(--kl-button-padding-inline);
+  background: var(--kl-button-background);
+  color: var(--kl-button-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: var(--kl-button-background-hover); }
+.button:focus-visible { outline: 3px solid var(--kl-sys-color-focus); outline-offset: 4px; }
+.dark { --kl-button-background: var(--kl-sys-color-surface-dark); --kl-button-text: var(--kl-sys-color-on-dark); --kl-button-background-hover: var(--kl-sys-color-surface-dark-hover); }

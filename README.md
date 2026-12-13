@@ -34,3 +34,7 @@ Webhook-oppsett krev løyve til å administrere webhooks i Sanity. Ikkje bruk AP
 ## Utrulling
 
 Vercel-prosjektet heiter `kystleik`. Per no er det oppretta frå kjeldefiler og ikkje kopla til GitHub; endringar på GitHub blir derfor ikkje automatisk rulla ut. Den nye koden ligg på greina `nextjs-app-router`, og er ikkje fletta inn i `master`.
+
+## Designsystem
+
+Designsystemet nyttar CSS Modules og tre nivå med token (referanse, semantikk og komponent). Sjå [rettleiinga for designsystemet](docs/designsystem.md) for arkitektur og bruk.

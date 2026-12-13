@@ -1,0 +1,72 @@
+/* Three levels: reference values, semantic roles, and component decisions. */
+.theme {
+  /* Reference: raw palette, type and spacing; no interface meaning. */
+  --kl-ref-color-brand-navy: #0a1f44;
+  --kl-ref-color-brand-blue: #cce5ff;
+  --kl-ref-color-ocean-700: #254a72;
+  --kl-ref-color-ocean-900: #0a1f44;
+  --kl-ref-color-ocean-800: #0a1f44;
+  --kl-ref-color-sand-50: #f7faff;
+  --kl-ref-color-slate-600: #4b6077;
+  --kl-ref-color-slate-300: #cce5ff;
+  --kl-ref-color-slate-200: #dceaf7;
+  --kl-ref-color-slate-100: #e7f2fc;
+  --kl-ref-color-blue-600: #255c91;
+  --kl-ref-color-white: #fff;
+  --kl-ref-color-slate-500: #7593ac;
+  --kl-ref-color-slate-700: #637c9d;
+  --kl-ref-color-slate-350: #b5c8da;
+  --kl-ref-color-slate-250: #c6d5e4;
+  --kl-ref-color-slate-150: #c8d7e6;
+  --kl-ref-color-slate-50: #eaf3fb;
+  --kl-ref-color-ocean-rgb: 10, 31, 68;
+  --kl-ref-font-body: Arial, Helvetica, sans-serif;
+  --kl-ref-font-display: Georgia, serif;
+  --kl-ref-space-1: 0.25rem;
+  --kl-ref-space-2: 0.5rem;
+  --kl-ref-space-3: 0.75rem;
+  --kl-ref-space-4: 1rem;
+  --kl-ref-space-6: 1.5rem;
+  --kl-ref-space-8: 2rem;
+  --kl-ref-space-12: 3rem;
+  /* Semantic: purpose-based aliases. */
+  --kl-sys-color-text: var(--kl-ref-color-ocean-800);
+  --kl-sys-color-text-muted: var(--kl-ref-color-slate-600);
+  --kl-sys-color-surface: var(--kl-ref-color-sand-50);
+  --kl-sys-color-surface-subtle: var(--kl-ref-color-slate-100);
+  --kl-sys-color-surface-feature: var(--kl-ref-color-slate-300);
+  --kl-sys-color-surface-dark: var(--kl-ref-color-ocean-900);
+  --kl-sys-color-surface-dark-hover: var(--kl-ref-color-ocean-700);
+  --kl-sys-color-brand-primary: var(--kl-ref-color-brand-navy);
+  --kl-sys-color-brand-accent: var(--kl-ref-color-brand-blue);
+  --kl-sys-color-on-action: var(--kl-ref-color-white);
+  --kl-sys-color-image-placeholder: var(--kl-ref-color-slate-200);
+  --kl-sys-color-action: var(--kl-ref-color-brand-navy);
+  --kl-sys-color-interactive-hover: var(--kl-ref-color-blue-600);
+  --kl-sys-color-on-dark: var(--kl-ref-color-white);
+  --kl-sys-color-focus: var(--kl-ref-color-blue-600);
+  --kl-sys-color-border: var(--kl-ref-color-slate-350);
+  --kl-sys-color-border-soft: var(--kl-ref-color-slate-250);
+  --kl-sys-color-border-subtle: var(--kl-ref-color-slate-150);
+  --kl-sys-color-border-inverse: var(--kl-ref-color-slate-700);
+  --kl-sys-color-text-inverse: var(--kl-ref-color-slate-50);
+  --kl-sys-color-hero-overlay: var(--kl-ref-color-ocean-rgb);
+  --kl-sys-color-hero-tint: var(--kl-ref-color-slate-500);
+  --kl-sys-font-body: var(--kl-ref-font-body);
+  --kl-sys-font-heading: var(--kl-ref-font-display);
+  --kl-sys-space-small: var(--kl-ref-space-2);
+  --kl-sys-space-medium: var(--kl-ref-space-4);
+  --kl-sys-space-large: var(--kl-ref-space-6);
+  /* Component: defaults that can be overridden in a component or theme. */
+  --kl-button-background: var(--kl-sys-color-action);
+  --kl-button-text: var(--kl-sys-color-on-action);
+  --kl-button-background-hover: var(--kl-sys-color-surface-dark-hover);
+  --kl-button-padding-block: 1.25rem;
+  --kl-button-padding-inline: 1.4375rem;
+  --kl-card-image-background: var(--kl-sys-color-image-placeholder);
+  --kl-card-gap: var(--kl-sys-space-large);
+  --kl-hero-overlay-start: rgba(var(--kl-sys-color-hero-overlay), .80);
+  --kl-hero-overlay-end: rgba(var(--kl-sys-color-hero-overlay), .28);
+  --kl-header-surface: var(--kl-sys-color-surface);
+  --kl-footer-surface: var(--kl-sys-color-surface-dark);
+}

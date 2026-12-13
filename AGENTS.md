@@ -18,3 +18,9 @@
 - Bruk serverkomponentar som standard og unngå unødvendig klientkode. Sørg for rette `lang`-verdiar, semantiske overskrifter, tastaturnavigasjon, synleg fokus, god kontrast og responsiv utforming.
 - Bruk Sanity-bilde med passande storleik og meiningsfulle alt-tekstar når biletet formidlar informasjon; dekorative bilde kan ha tom alt-tekst. Bevar motiv og utsnitt frå redaksjonen.
 - Køyr `npm run lint` og `npm run build`. Test aktuelle norske og engelske ruter og mobilvising; test signert og usignert webhook ved endringar i revalideringa.
+
+## Designsystem
+
+- Følg `docs/designsystem.md`: bruk CSS Modules og tre tokennivå (referanse, semantikk og komponent). Ikkje legg til nye globale stilark.
+- Bruk eksisterande komponentar der dei passar, og utvid systemet med tilgjengelege, gjenbrukbare byggesteinar når det er eit konkret behov.
+- AI SDK UI er eit sett med hooks for AI-funksjonar, ikkje eit generelt designbibliotek. Legg ikkje til AI-avhengnader eller chat utan ei eiga oppgåve.
