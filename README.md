@@ -38,3 +38,11 @@ The Vercel project is named `kystleik`. It was deployed from source files and is
 ## Design system
 
 The design system uses CSS Modules and three token levels: reference, semantic, and component. See the [design system guide](docs/designsystem.md) for architecture and usage.
+
+## Search and sharing
+
+Each published route supplies a canonical URL, localized title and description, and Open Graph and social-card metadata. Page descriptions come from the matching Sanity language, with the first text blocks as a fallback. When both language versions have a title, slug, and body, the page and sitemap expose reciprocal `hreflang` links. Incomplete translations remain accessible but are not advertised as complete language variants.
+
+The public pages expose `LocalBusiness` structured data based on the contact details shown on the site. Activity pages also expose `Service` data based on their published Sanity content. Keep structured data aligned with visible, verified information; do not add unconfirmed prices, ratings, opening hours, or claims. Search engines and AI services choose independently whether to index or cite the site.
+
+After changing SEO behavior, start a production build with `npm start` and run `node --test tests/seo.test.mjs`. When changing domains, set `NEXT_PUBLIC_SITE_URL` to the actual canonical production origin and verify the sitemap, canonicals, and language links there.
